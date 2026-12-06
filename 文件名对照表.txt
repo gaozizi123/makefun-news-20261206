@@ -1,0 +1,23 @@
+整版图（最终提交图）：
+entry-v9.png = 12月6日世界新闻整版图（1024x1024）
+
+13张配图（images/ 文件夹里）：
+hero-ukraine.png = 头条1 乌克兰夜袭化工厂
+scene-f1.png = 头条2 F1阿布扎比
+scene-cats.png = 头条3 CNN年度英雄流浪猫
+scene-derby.png = 4 英超北伦敦德比
+scene-seriea.png = 5 意甲周日四场
+scene-ruhr.png = 6 鲁尔德比
+scene-snooker.png = 7 斯诺克英锦赛决赛
+scene-police.png = 8 印度警察局长会
+scene-jleague.png = 9 J联赛广岛对神户
+scene-cfp.png = 10 大学橄榄球季后赛名单公布
+scene-swim.png = 11 北京短池游泳世锦赛收官日
+scene-golf.png = 12 澳网高尔夫决赛轮
+scene-marathon.png = 13 澳门国际马拉松
+
+代码文件：
+main.ts = 入口（指向 entry-v9.png）
+render-v9.py = 绘图源码
+README.md = 说明
+LICENSE = MIT 许可
