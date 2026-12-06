@@ -1,1 +1,21 @@
-Ly8gbWFrZS5mdW4gbmV3cy1pbWFnZS0yMDI2MTIwNiBlbnRyeSBwcm9ncmFtLgovLyBXcml0dGVuIGZyZXNoIGluIHRoaXMgYnVpbGQgc2Vzc2lvbiBvbiAyMDI2LTEyLTA2LgovLyBDb3BpZXMgdGhlIGZpbmlzaGVkIG5ld3NwYXBlciBpbWFnZSBuZXh0IHRvIHRoaXMgZmlsZSB0byAvb3V0cHV0L2VudHJ5LnBuZy4KLy8gVGhlIGltYWdlIGlzIGVudHJ5LXY5LnBuZzogMzUgc3RvcmllcyBvZiBTdW5kYXkgNiBEZWNlbWJlciAyMDI2IChVVEMpLAovLyAxMyBvZiB0aGVtIGlsbHVzdHJhdGVkLCBkcmF3biBieSByZW5kZXItdjkucHkgaW4gdGhpcyBzYW1lIHNlc3Npb24uCmltcG9ydCB7IGNvcHlGaWxlU3luYywgbWtkaXJTeW5jLCBleGlzdHNTeW5jIH0gZnJvbSAibm9kZTpmcyI7CmltcG9ydCB7IGRpcm5hbWUsIGpvaW4gfSBmcm9tICJub2RlOnBhdGgiOwppbXBvcnQgeyBmaWxlVVJMVG9QYXRoIH0gZnJvbSAibm9kZTp1cmwiOwoKY29uc3QgaGVyZSA9IGRpcm5hbWUoZmlsZVVSTFRvUGF0aChpbXBvcnQubWV0YS51cmwpKTsKY29uc3Qgc291cmNlID0gam9pbihoZXJlLCAiZW50cnktdjkucG5nIik7CmNvbnN0IG91dERpciA9ICIvb3V0cHV0IjsKY29uc3QgdGFyZ2V0ID0gam9pbihvdXREaXIsICJlbnRyeS5wbmciKTsKCmlmICghZXhpc3RzU3luYyhzb3VyY2UpKSB7CiAgY29uc29sZS5lcnJvcihgTWlzc2luZyBmaW5pc2hlZCBpbWFnZTogJHtzb3VyY2V9YCk7CiAgcHJvY2Vzcy5leGl0KDEpOwp9Cm1rZGlyU3luYyhvdXREaXIsIHsgcmVjdXJzaXZlOiB0cnVlIH0pOwpjb3B5RmlsZVN5bmMoc291cmNlLCB0YXJnZXQpOwpjb25zb2xlLmxvZyhgV3JvdGUgJHt0YXJnZXR9IGZyb20gJHtzb3VyY2V9YCk7Cg==
+// make.fun news-image-20261206 entry program.
+// Written fresh in this build session on 2026-12-06.
+// Copies the finished newspaper image next to this file to /output/entry.png.
+// The image is entry-v9.png: 35 stories of Sunday 6 December 2026 (UTC),
+// 13 of them illustrated, drawn by render-v9.py in this same session.
+import { copyFileSync, mkdirSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const source = join(here, "entry-v9.png");
+const outDir = "/output";
+const target = join(outDir, "entry.png");
+
+if (!existsSync(source)) {
+  console.error(`Missing finished image: ${source}`);
+  process.exit(1);
+}
+mkdirSync(outDir, { recursive: true });
+copyFileSync(source, target);
+console.log(`Wrote ${target} from ${source}`);
